@@ -1,0 +1,36 @@
+<div class="main-container">
+  <header>
+    <h3>{{ title() }}</h3>
+  </header>
+  <aside [class.aside-open]="isAsideOpen">
+    <div class="aside-top">
+      @if (!isAsideOpen) {
+        <mat-icon (click)="toggleAside()">chevron_right</mat-icon>
+      } @else {
+        <div class="logo subtitle6" (click)="toggleAside()">Leads</div>
+        <mat-icon (click)="toggleAside()">chevron_left</mat-icon>
+      }
+    </div>
+    <div class="aside-main">
+      <div class="aside-main-item" [class.active]="currentPage === 'leads'" (click)="openPage('leads')">
+        <button type="button" mat-mini-fab matTooltip="Заявки" [class.active]="currentPage === 'leads'" (click)="openPage('leads')">
+          <mat-icon>assignment</mat-icon>
+        </button>
+        @if (isAsideOpen) {
+          <div class="subtitle7">Заявки</div>
+        }
+      </div>
+      <div class="aside-main-item" [class.active]="currentPage === 'crm'" (click)="openPage('crm')">
+        <button type="button" mat-mini-fab matTooltip="CRM" [class.active]="currentPage === 'crm'" (click)="openPage('crm')">
+          <mat-icon>device_hub</mat-icon>
+        </button>
+        @if (isAsideOpen) {
+          <div class="subtitle7">CRM</div>
+        }
+      </div>
+    </div>
+  </aside>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+</div>

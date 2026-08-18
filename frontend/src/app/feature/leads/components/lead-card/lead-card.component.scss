@@ -1,0 +1,104 @@
+@use '../../../../../styles.scss' as *;
+
+.dialog-header {
+  padding: 16px 24px;
+
+  h4 {
+    padding: 0;
+    margin: 0;
+    color: $black;
+  }
+
+  .subtitle6 {
+    margin-top: 8px;
+    color: $black-70;
+
+    span {
+      color: $black;
+    }
+  }
+}
+
+.data-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  h5 {
+    margin: 0;
+  }
+}
+
+.section-title__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.input-container {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.input-item {
+  .input-title {
+    font-weight: 500;
+    color: $black;
+  }
+
+  input, textarea {
+    width: 320px;
+    max-width: 100%;
+    margin-top: 6px;
+    border: 1px solid $black-70;
+    border-radius: 4px;
+    padding: 8px 12px;
+    box-sizing: border-box;
+  }
+
+  input {
+    height: 40px;
+  }
+
+  textarea {
+    height: 96px;
+    width: 100%;
+  }
+
+  input:disabled, textarea:disabled {
+    color: $black;
+    background-color: $light-gray;
+  }
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-chip {
+  height: 36px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 42px;
+  background: white;
+  cursor: pointer;
+}
+
+.status-chip.active {
+  background: $red;
+  color: white;
+}
+
+.white {
+  background-color: white;
+  color: $black-70;
+  border: 1px solid $gray;
+}

@@ -1,0 +1,116 @@
+@use '../styles.scss' as *;
+
+header {
+  position: relative;
+  left: 84px;
+  width: min(1600px, calc(100% - 120px));
+  margin: auto;
+  padding-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h3 {
+    margin: 0;
+  }
+}
+
+aside {
+  position: fixed;
+  width: 84px;
+  height: 100%;
+  top: 0;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 2px 0 rgba(8, 35, 48, 0.24), 0 2px 6px 0 rgba(8, 35, 48, 0.16);
+  background: white;
+  box-sizing: border-box;
+  align-items: center;
+  color: $black-70;
+  z-index: 1;
+  transition: width 0.3s ease;
+
+  .aside-top {
+    width: 84px;
+    height: 48px;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    border-bottom: rgb(0, 0, 0, 0.12) 1px solid;
+    margin-bottom: 8px;
+    box-sizing: border-box;
+
+    mat-icon, .logo {
+      padding: 0;
+      cursor: pointer;
+    }
+
+    mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+      line-height: 24px;
+    }
+  }
+
+  .aside-main {
+    width: 256px;
+    left: 24px;
+    position: absolute;
+    top: 86px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    button {
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      background: white;
+      box-shadow: none;
+      color: $black-70;
+    }
+
+    button.active {
+      background: rgba(209, 59, 59, 0.1);
+      color: $red;
+    }
+  }
+}
+
+.aside-open {
+  width: 256px;
+
+  .aside-top {
+    width: inherit;
+    justify-content: space-between;
+    padding: 0 24px;
+    box-sizing: border-box;
+  }
+
+  .aside-main .aside-main-item {
+    width: 208px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .aside-main .active {
+    background: rgba(209, 59, 59, 0.1);
+    color: $red;
+  }
+}
+
+main {
+  position: relative;
+  width: min(1600px, calc(100% - 120px));
+  margin: auto;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  left: 84px;
+  z-index: 2;
+  box-sizing: border-box;
+}

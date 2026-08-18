@@ -1,0 +1,65 @@
+<div class="dialog-header">
+  <h4 mat-dialog-title>Новая заявка</h4>
+</div>
+<mat-dialog-content>
+  <div class="input-item">
+    <div class="subtitle8 input-title">Имя *</div>
+    <input
+      class="subtitle8"
+      [class.invalid]="errors.name"
+      [(ngModel)]="form.name"
+      [maxlength]="nameMax"
+      (ngModelChange)="onFieldChange()">
+    @if (errors.name) {
+      <div class="field-error subtitle8">{{ errors.name }}</div>
+    }
+  </div>
+  <div class="input-item">
+    <div class="subtitle8 input-title">Телефон *</div>
+    <input
+      class="subtitle8"
+      [class.invalid]="errors.phone"
+      [(ngModel)]="form.phone"
+      (ngModelChange)="onFieldChange()"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      prefix="+7 "
+      mask="(000) 000-00-00"
+      [showMaskTyped]="true"
+      [shownMaskExpression]="'(___) ___-__-__'"
+      [dropSpecialCharacters]="true"
+      [placeholder]="phonePlaceholder">
+    @if (errors.phone) {
+      <div class="field-error subtitle8">{{ errors.phone }}</div>
+    }
+  </div>
+  <div class="input-item">
+    <div class="subtitle8 input-title">Источник *</div>
+    <input
+      class="subtitle8"
+      [class.invalid]="errors.source"
+      [(ngModel)]="form.source"
+      [maxlength]="sourceMax"
+      (ngModelChange)="onFieldChange()">
+    @if (errors.source) {
+      <div class="field-error subtitle8">{{ errors.source }}</div>
+    }
+  </div>
+  <div class="input-item">
+    <div class="subtitle8 input-title">Комментарий</div>
+    <textarea
+      class="subtitle8"
+      [class.invalid]="errors.comment"
+      [(ngModel)]="form.comment"
+      [maxlength]="commentMax"
+      (ngModelChange)="onFieldChange()"></textarea>
+    @if (errors.comment) {
+      <div class="field-error subtitle8">{{ errors.comment }}</div>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button class="subtitle-button white" mat-dialog-close>Отмена</button>
+  <button mat-button class="subtitle-button red" (click)="save()" [disabled]="!canSubmit">Создать</button>
+</mat-dialog-actions>

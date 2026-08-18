@@ -1,0 +1,104 @@
+<div class="dialog-header">
+  <h4 mat-dialog-title>{{ lead?.name || 'Заявка' }}</h4>
+  <div class="subtitle6">Телефон: <span>{{ formatPhone(lead?.phone) }}</span></div>
+</div>
+
+<mat-dialog-content>
+  @if (lead) {
+    <div class="data-container">
+      <div class="section-title">
+        <h5>Данные заявки</h5>
+        @if (!isEditing) {
+          <button type="button" mat-icon-button (click)="startEdit()">
+            <mat-icon>edit</mat-icon>
+          </button>
+        } @else {
+          <div class="section-title__actions">
+            <button type="button" mat-stroked-button class="subtitle-button" (click)="save()" [disabled]="!canSubmit">Сохранить</button>
+            <button type="button" mat-stroked-button class="subtitle-button" (click)="cancelEdit()" [disabled]="isSaving">Отмена</button>
+          </div>
+        }
+      </div>
+
+      <div class="input-container">
+        <div class="input-item">
+          <div class="subtitle8 input-title">Имя *</div>
+          <input
+            class="subtitle8"
+            [class.invalid]="errors.name"
+            [(ngModel)]="draft.name"
+            [disabled]="!isEditing"
+            [maxlength]="nameMax"
+            (ngModelChange)="onFieldChange()">
+          @if (errors.name) {
+            <div class="field-error subtitle8">{{ errors.name }}</div>
+          }
+        </div>
+        <div class="input-item">
+          <div class="subtitle8 input-title">Телефон *</div>
+          <input
+            class="subtitle8"
+            [class.invalid]="errors.phone"
+            [(ngModel)]="draft.phone"
+            (ngModelChange)="onFieldChange()"
+            [disabled]="!isEditing"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            prefix="+7 "
+            mask="(000) 000-00-00"
+            [showMaskTyped]="true"
+            [shownMaskExpression]="'(___) ___-__-__'"
+            [dropSpecialCharacters]="true"
+            [placeholder]="phonePlaceholder">
+          @if (errors.phone) {
+            <div class="field-error subtitle8">{{ errors.phone }}</div>
+          }
+        </div>
+        <div class="input-item">
+          <div class="subtitle8 input-title">Источник *</div>
+          <input
+            class="subtitle8"
+            [class.invalid]="errors.source"
+            [(ngModel)]="draft.source"
+            [disabled]="!isEditing"
+            [maxlength]="sourceMax"
+            (ngModelChange)="onFieldChange()">
+          @if (errors.source) {
+            <div class="field-error subtitle8">{{ errors.source }}</div>
+          }
+        </div>
+        <div class="input-item">
+          <div class="subtitle8 input-title">Комментарий</div>
+          <textarea
+            class="subtitle8"
+            [class.invalid]="errors.comment"
+            [(ngModel)]="draft.comment"
+            [disabled]="!isEditing"
+            [maxlength]="commentMax"
+            (ngModelChange)="onFieldChange()"></textarea>
+          @if (errors.comment) {
+            <div class="field-error subtitle8">{{ errors.comment }}</div>
+          }
+        </div>
+      </div>
+
+      <h5>Статус</h5>
+      <div class="status-row">
+        @for (item of statuses; track item[0]) {
+          <button
+            type="button"
+            class="status-chip subtitle8"
+            [class.active]="lead.status === item[0]"
+            (click)="changeStatus(item[0])">
+            {{ item[1] }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button class="subtitle-button white" (click)="close()">Закрыть</button>
+</mat-dialog-actions>

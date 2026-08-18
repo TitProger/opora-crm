@@ -1,0 +1,36 @@
+@use '../../../styles.scss' as *;
+
+.skeleton {
+  margin-top: 32px;
+  background: white;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.skeleton-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid $light-gray-30;
+}
+
+.skeleton-cell {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #eee, #f6f6f6, #eee);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+}
+
+.loading-indicator {
+  width: 100%;
+  padding: 16px;
+  color: $black-70;
+  text-align: center;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

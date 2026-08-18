@@ -1,0 +1,59 @@
+<div class="search-container">
+  <div class="search-container-input">
+    <app-search-input (searchChange)="filterBySearch($event)" placeholder="Имя или телефон"></app-search-input>
+  </div>
+  <button mat-stroked-button class="subtitle-button" (click)="openCreate()">Создать заявку</button>
+</div>
+
+<mat-button-toggle-group [(ngModel)]="selectedStatus">
+  @for (item of statusFilters; track item.key) {
+    <mat-button-toggle class="subtitle8" [value]="item.key" (click)="filterByStatus(item.key)">
+      {{ item.label }}: {{ counts[item.countKey] || 0 }}
+    </mat-button-toggle>
+  }
+</mat-button-toggle-group>
+
+<app-data-table [loading]="isInitialLoading" [loadingMore]="isLoadingMore" [columns]="6" [rows]="12">
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 demo-table main-table">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('name')">
+        Имя <mat-icon>{{ sortIcon('name') }}</mat-icon>
+      </th>
+      <td class="subtitle8" mat-cell *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+    <ng-container matColumnDef="phone">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('phone')">
+        Телефон <mat-icon>{{ sortIcon('phone') }}</mat-icon>
+      </th>
+      <td class="subtitle8" mat-cell *matCellDef="let element">{{ formatPhone(element.phone) }}</td>
+    </ng-container>
+    <ng-container matColumnDef="source">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('source')">
+        Источник <mat-icon>{{ sortIcon('source') }}</mat-icon>
+      </th>
+      <td class="subtitle8" mat-cell *matCellDef="let element">{{ element.source }}</td>
+    </ng-container>
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('status')">
+        Статус <mat-icon>{{ sortIcon('status') }}</mat-icon>
+      </th>
+      <td class="subtitle8" mat-cell *matCellDef="let element">{{ statusLabel(element.status) }}</td>
+    </ng-container>
+    <ng-container matColumnDef="comment">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('comment')">
+        Комментарий <mat-icon>{{ sortIcon('comment') }}</mat-icon>
+      </th>
+      <td class="subtitle8" mat-cell *matCellDef="let element">{{ element.comment || '—' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="createdAt">
+      <th mat-header-cell *matHeaderCellDef (click)="toggleSort('createdAt')">
+        Создана <mat-icon>{{ sortIcon('createdAt') }}</mat-icon>
+      </th>
+      <td class="subtitle8" mat-cell *matCellDef="let element">{{ element.createdAt | date:'dd.MM.yyyy HH:mm' }}</td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="openCard(row)"></tr>
+  </table>
+</app-data-table>
+
+<div #scrollTrigger style="height: 1px;"></div>

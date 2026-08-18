@@ -1,0 +1,172 @@
+<div class="intro card">
+  <h4>Как подключить CRM</h4>
+  <p class="subtitle7">
+    Этот сервис хранит заявки: имя, телефон, комментарий, источник и статус.
+    CRM (Bitrix24, amoCRM, HubSpot или другая система) может присылать нам новые заявки
+    и забирать список уже сохранённых. Ниже простыми словами: что отправить
+    и зачем каждое поле в запросе.
+  </p>
+</div>
+
+<section class="card">
+  <h4>Общий способ — подходит любой системе</h4>
+  <p class="subtitle7">{{ universal.intro }}</p>
+
+  <div class="endpoint">
+    <div class="endpoint-head">
+      <h5>{{ universal.create.title }}</h5>
+      <app-copy-button [text]="origin + universal.create.path" label="Скопировать URL"></app-copy-button>
+    </div>
+    <p class="subtitle8">{{ universal.create.plain }}</p>
+    <div class="path-row">
+      <code class="path">{{ universal.create.method }} {{ origin }}{{ universal.create.path }}</code>
+      <app-copy-button [text]="universal.create.method + ' ' + origin + universal.create.path" label="Скопировать запрос"></app-copy-button>
+    </div>
+    <p class="subtitle8 hint">Что передать в запросе</p>
+    <table class="map-table">
+      <tr>
+        <th>Поле</th>
+        <th>Нужно?</th>
+        <th>Зачем</th>
+      </tr>
+      @for (field of universal.create.fields; track field.name) {
+        <tr>
+          <td class="subtitle8"><code>{{ field.name }}</code></td>
+          <td class="subtitle8">{{ field.required ? 'Да' : 'Нет' }}</td>
+          <td class="subtitle8">{{ field.meaning }}</td>
+        </tr>
+      }
+    </table>
+    <div class="block-head">
+      <span class="subtitle8 hint">Пример запроса</span>
+      <app-copy-button [text]="universal.create.example" label="Скопировать пример запроса"></app-copy-button>
+    </div>
+    <pre>{{ universal.create.example }}</pre>
+  </div>
+
+  <div class="endpoint">
+    <div class="endpoint-head">
+      <h5>{{ universal.list.title }}</h5>
+      <app-copy-button [text]="origin + universal.list.path" label="Скопировать URL"></app-copy-button>
+    </div>
+    <p class="subtitle8">{{ universal.list.plain }}</p>
+    <div class="path-row">
+      <code class="path">{{ universal.list.method }} {{ origin }}{{ universal.list.path }}</code>
+      <app-copy-button [text]="universal.list.method + ' ' + origin + universal.list.path" label="Скопировать запрос"></app-copy-button>
+    </div>
+    <p class="subtitle8 hint">Что можно дописать в адресе</p>
+    <table class="map-table">
+      <tr>
+        <th>Параметр</th>
+        <th>Нужно?</th>
+        <th>Зачем</th>
+      </tr>
+      @for (field of universal.list.fields; track field.name) {
+        <tr>
+          <td class="subtitle8"><code>{{ field.name }}</code></td>
+          <td class="subtitle8">{{ field.required ? 'Да' : 'Нет' }}</td>
+          <td class="subtitle8">{{ field.meaning }}</td>
+        </tr>
+      }
+    </table>
+    <div class="block-head">
+      <span class="subtitle8 hint">Пример запроса</span>
+      <app-copy-button [text]="requestLine(universal.list)" label="Скопировать пример запроса"></app-copy-button>
+    </div>
+    <pre>{{ requestLine(universal.list) }}</pre>
+  </div>
+</section>
+
+<p class="subtitle7 tabs-label">Если у вас уже есть CRM — выберите её. Мы принимаем её привычный формат.</p>
+
+<div class="crm-tabs">
+  @for (doc of docs; track doc.id) {
+    <button
+      type="button"
+      class="crm-tab subtitle8"
+      [class.active]="selected.id === doc.id"
+      (click)="select(doc)">
+      {{ doc.title }}
+    </button>
+  }
+</div>
+
+<section class="card">
+  <h4>{{ selected.title }}</h4>
+  <p class="subtitle7">{{ selected.summary }}</p>
+  <p class="subtitle8">
+    Подробности у самой CRM:
+    <a [href]="selected.docsUrl" target="_blank" rel="noopener">{{ selected.docsLabel }}</a>
+  </p>
+  <p class="subtitle8"><b>Доступ:</b> {{ selected.auth }}</p>
+
+  <h5>Что сделать по шагам</h5>
+  <ol class="subtitle8 steps">
+    @for (step of selected.steps; track step) {
+      <li>{{ step }}</li>
+    }
+  </ol>
+
+  <h5>Как поля соответствуют друг другу</h5>
+  <table class="map-table">
+    <tr>
+      <th>У нас</th>
+      <th>В {{ selected.title }}</th>
+      <th>Зачем</th>
+    </tr>
+    @for (row of selected.mapping; track row.ours) {
+      <tr>
+        <td class="subtitle8">{{ row.ours }}</td>
+        <td class="subtitle8"><code>{{ row.theirs }}</code></td>
+        <td class="subtitle8">{{ row.meaning }}</td>
+      </tr>
+    }
+  </table>
+
+  @for (endpoint of [selected.create, selected.list]; track endpoint.path) {
+    <div class="endpoint">
+      <div class="endpoint-head">
+        <h5>{{ endpoint.title }}</h5>
+        <app-copy-button [text]="origin + endpoint.path" label="Скопировать URL"></app-copy-button>
+      </div>
+      <p class="subtitle8">{{ endpoint.plain }}</p>
+      <div class="path-row">
+        <code class="path">{{ requestLine(endpoint) }}</code>
+        <app-copy-button [text]="requestLine(endpoint)" label="Скопировать запрос"></app-copy-button>
+      </div>
+      <p class="subtitle8 hint">{{ endpoint.method === 'POST' ? 'Что передать в запросе' : 'Что можно дописать в адресе' }}</p>
+      <table class="map-table">
+        <tr>
+          <th>Поле</th>
+          <th>Нужно?</th>
+          <th>Зачем</th>
+        </tr>
+        @for (field of endpoint.fields; track field.name) {
+          <tr>
+            <td class="subtitle8"><code>{{ field.name }}</code></td>
+            <td class="subtitle8">{{ field.required ? 'Да' : 'Нет' }}</td>
+            <td class="subtitle8">{{ field.meaning }}</td>
+          </tr>
+        }
+      </table>
+      <div class="block-head">
+        <span class="subtitle8 hint">Пример запроса</span>
+        <app-copy-button [text]="exampleText(endpoint)" label="Скопировать пример запроса"></app-copy-button>
+      </div>
+      <pre>{{ exampleText(endpoint) }}</pre>
+    </div>
+  }
+
+  <div class="actions">
+    <button mat-stroked-button class="subtitle-button red" (click)="sendSample()" [disabled]="busy">Проверить создание</button>
+    <button mat-stroked-button class="subtitle-button" (click)="loadSampleList()" [disabled]="busy">Проверить список</button>
+  </div>
+
+  @if (resultText) {
+    <div class="block-head">
+      <h5>Живой ответ сервера</h5>
+      <app-copy-button [text]="resultText" label="Скопировать ответ"></app-copy-button>
+    </div>
+    <pre>{{ resultText }}</pre>
+  }
+</section>

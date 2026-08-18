@@ -1,0 +1,130 @@
+@use '../../../../../styles.scss' as *;
+
+.intro {
+  margin-bottom: 24px;
+}
+
+.card {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: white;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px 0 rgba(8, 35, 48, 0.16);
+}
+
+.tabs-label {
+  margin: 8px 0 16px;
+}
+
+.crm-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.crm-tab {
+  height: 36px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 42px;
+  background: white;
+  cursor: pointer;
+}
+
+.crm-tab.active {
+  background: $red;
+  color: white;
+}
+
+.endpoint {
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 1px solid $light-gray;
+}
+
+.endpoint-head,
+.block-head,
+.path-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.endpoint-head h5,
+.block-head h5 {
+  margin: 0;
+}
+
+.hint {
+  display: block;
+  margin: 12px 0 8px;
+  color: $black-70;
+}
+
+.path {
+  display: block;
+  padding: 10px 12px;
+  color: $black;
+  background: $background;
+  border-radius: 4px;
+  word-break: break-all;
+}
+
+.path-row .path {
+  flex: 1;
+  min-width: 240px;
+}
+
+pre {
+  padding: 12px;
+  overflow: auto;
+  background: $background;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.map-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+
+  th, td {
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid $light-gray;
+    vertical-align: top;
+  }
+
+  th {
+    background: $light-red;
+  }
+
+  code {
+    font-size: 12px;
+  }
+}
+
+.steps {
+  padding-left: 20px;
+
+  li {
+    margin-bottom: 8px;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0;
+
+  .red {
+    background: $red;
+    color: white;
+  }
+}
+
+a {
+  color: $red;
+}

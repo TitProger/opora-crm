@@ -1,0 +1,16 @@
+@if (loading) {
+  <div class="skeleton">
+    @for (row of [].constructor(rows); track $index) {
+      <div class="skeleton-row">
+        @for (col of [].constructor(columns); track $index) {
+          <div class="skeleton-cell"></div>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <ng-content></ng-content>
+  @if (loadingMore) {
+    <div class="loading-indicator subtitle8">Загрузка...</div>
+  }
+}
