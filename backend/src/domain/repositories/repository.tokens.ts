@@ -1,0 +1,3 @@
+export const REPOSITORY_TOKENS = {
+    LEAD_REPOSITORY: Symbol('LEAD_REPOSITORY'),
+};
